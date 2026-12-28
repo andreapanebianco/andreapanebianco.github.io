@@ -312,7 +312,10 @@
                 }
             }
             window.addEventListener('hashchange', () => highlightTarget(false));   // clic su un'etichetta
-            window.addEventListener('load', () => highlightTarget(true));          // arrivo da un link esterno (es. dalla pagina CV)
+            window.addEventListener('load', async () => {
+            await document.fonts.ready;
+            highlightTarget(true);
+            });
         })();
     </script>
 </body>
