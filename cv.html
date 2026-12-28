@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV — Andrea Panebianco</title>
+    <title>Curriculum Vitae — Andrea Panebianco</title>
+    <meta name="description" content="Curriculum vitae of Andrea Panebianco, postdoctoral researcher at Auburn University: education, research experience, awards, service, teaching, mentoring, and technical skills.">
 
     <script src="theme.js?v=4"></script>
 
@@ -11,6 +12,100 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=4">
+    <style>
+        /* Indice delle sezioni */
+        .cv-index {
+            display: grid;
+            grid-template-columns: repeat(9, auto 1px) auto;
+            column-gap: 1px;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 5px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cv-index span {
+            height: 1.1rem;
+            align-self: center;
+            font-size: 0;
+            background: var(--border-color);
+        }
+
+        .cv-index a.text-link {
+            display: grid;
+            place-items: center;
+            min-height: 44px;
+            padding: 0 4px;
+            border-radius: 7px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1.35;
+            text-align: center;
+            text-wrap: balance;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .cv-index a:hover,
+        .cv-index a:focus-visible {
+            color: var(--accent-color);
+            background-color: var(--hover-bg);
+        }
+
+        .cv-index a:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: -2px;
+        }
+
+        @media (max-width: 61rem) {
+            .cv-index {
+                grid-template-columns: repeat(4, minmax(0, 1fr) 1px) minmax(0, 1fr);
+                row-gap: 4px;
+            }
+
+            .cv-index span:nth-of-type(5) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 42rem) {
+            .cv-index {
+                grid-template-columns: 1fr 1px 1fr;
+            }
+
+            .cv-index span:nth-of-type(5) {
+                display: block;
+            }
+
+            .cv-index span:nth-of-type(even) {
+                display: none;
+            }
+        }
+
+        /* Stesso colore e peso dei titoli dei progetti in Research */
+        ul.cv-list li > strong {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        /* Compensa l’altezza del menu su telefono */
+        @media (max-width: 768px) {
+            html {
+                scroll-padding-top: 135px;
+            }
+        }
+
+        /* Sui display più stretti il pulsante del tema va a capo */
+        @media (max-width: 350px) {
+            html {
+                scroll-padding-top: 175px;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -25,18 +120,39 @@
         </div>
     </nav>
 
-    <div class="container">
+    <div class="container" role="main">
         
         <div class="page-header">
             <h1>Curriculum Vitae</h1>
             <a href="cv_andrea_panebianco.pdf" target="_blank" class="btn-primary">Download CV (PDF)</a>
+            <nav class="cv-index" aria-label="CV sections">
+                <a href="#contact" class="text-link">Contact</a>
+                <span aria-hidden="true">·</span>
+                <a href="#education" class="text-link">Education</a>
+                <span aria-hidden="true">·</span>
+                <a href="#experience" class="text-link">Experience</a>
+                <span aria-hidden="true">·</span>
+                <a href="#honours" class="text-link">Honours</a>
+                <span aria-hidden="true">·</span>
+                <a href="#service" class="text-link">Service</a>
+                <span aria-hidden="true">·</span>
+                <a href="#talks" class="text-link">Talks</a>
+                <span aria-hidden="true">·</span>
+                <a href="#teaching" class="text-link">Teaching</a>
+                <span aria-hidden="true">·</span>
+                <a href="#mentoring" class="text-link">Mentoring</a>
+                <span aria-hidden="true">·</span>
+                <a href="#skills" class="text-link">Skills</a>
+                <span aria-hidden="true">·</span>
+                <a href="#qualifications" class="text-link">Qualifications</a>
+            </nav>
         </div>
         <p class="page-note">Publications, patent applications, and research projects are listed on the <a href="research.html" class="text-link">Research</a> page; bracketed labels such as [<a href="research.html#C1" class="text-link">C1</a>] link to the corresponding entries there.</p>
 
         <!-- 1. Contact -->
         <section id="contact" class="card">
             <h2 class="section-title">Contact</h2>
-            <p style="margin-bottom: 8px;"><strong>Email:</strong> <a href="mailto:anp0105@auburn.edu" target="_blank" class="text-link">anp0105@auburn.edu</a></p>
+            <p style="margin-bottom: 8px;"><strong>Email:</strong> <a href="mailto:anp0105@auburn.edu" class="text-link">anp0105@auburn.edu</a></p>
             <p style="margin-bottom: 0;"><strong>Office:</strong> <a href="https://www.auburn.edu/administration/facilities/webapps/buildings/profile.php?bldg=AA_U0202&fz=" target="_blank" class="text-link">Shelby Center for Engineering Technology</a>, 345 West Magnolia Avenue, Auburn, AL 36849, USA</p>
         </section>
 
@@ -51,7 +167,7 @@
                     <span class="entry-detail"><em>Degree awarded:</em> 17 Dec. 2025</span>
                     <span class="entry-detail"><em>Thesis:</em> <a href="https://hdl.handle.net/10447/695153" target="_blank" class="text-link">“Learning and Adaptation for Efficient and Resilient Internet of Underwater Things Communications”</a></span>
                     <span class="entry-detail"><em>Supervisor:</em> Prof. Sergio Palazzo</span>
-                    <span class="entry-detail">Three-part thesis on Internet of Underwater Things (IoUT) communications: (i) model-based channel prediction from real acoustic traces; (ii) lightweight multi-armed bandit frameworks for physical-layer-aware link adaptation (modulation and power control), distributed (multi-player) decision making, and feedback scheduling, targeting energy-efficient resource allocation; (iii) bandit- and reinforcement-learning-based routing for energy balance and jamming resilience. Validated through network simulations under realistic channel, latency, and energy constraints.</span>
+                    <span class="entry-detail">My thesis on Internet of Underwater Things (IoUT) communications has three parts: (i) channel prediction from real acoustic traces; (ii) lightweight multi-armed bandits that adapt modulation, power, and feedback intervals, including fully distributed methods; (iii) routing based on bandits and reinforcement learning to balance energy use and withstand jamming. I evaluated link adaptation in the DESERT Underwater network simulator and compared routing protocols in Python simulations.</span>
                 </li>
                 <li>
                     <strong>M.Sc. in Telecommunications Engineering</strong><br>
@@ -61,7 +177,7 @@
                     <span class="entry-detail"><em>Thesis:</em> “Characterization of Underwater Communication Channels in Shallow Water Environments: From On-Field Measurements to Markov-Based Models”</span>
                     <span class="entry-detail"><em>Supervisor:</em> Prof. Sergio Palazzo</span>
                     <span class="entry-detail"><em>Co-supervisors:</em> Prof. Laura Galluccio, Dr. Fabio Busacca</span>
-                    <span class="entry-detail">Finite-state Markov models of shallow-water acoustic channels, derived from and validated against experimental traces of the LOON testbed of the NATO Centre for Maritime Research and Experimentation (CMRE): acoustic trace processing, channel impulse response analysis, SNR estimation, channel-quality assessment, propagation-induced variability, and MATLAB-based comparison of candidate models.</span>
+                    <span class="entry-detail">I used MATLAB to analyse shallow-water acoustic traces from the LOON testbed of the NATO Centre for Maritime Research and Experimentation (CMRE). I estimated channel impulse responses and the Signal-to-Noise Ratio (SNR), derived two-, three-, and four-state Markov models, and compared how accurately they reproduced the observed SNR variations.</span>
                 </li>
                 <li>
                     <strong>B.Sc. in Electronic Engineering</strong><br>
@@ -71,7 +187,7 @@
                     <span class="entry-detail"><em>Thesis:</em> “Implementation of a Haptic Interface for Tactile Internet Scenarios in 5G Networks”</span>
                     <span class="entry-detail"><em>Supervisor:</em> Prof. Sergio Palazzo</span>
                     <span class="entry-detail"><em>Co-supervisor:</em> Prof. Giovanni Schembra</span>
-                    <span class="entry-detail">Hapkit-based haptic interface with Arduino device control and a Mininet/SDN emulation environment; round-trip time measurements under different network-delay and routing conditions.</span>
+                    <span class="entry-detail">The testbed combined an Arduino-controlled Hapkit haptic interface with a Software-Defined Network (SDN) emulated in Mininet and controlled by OpenDaylight. I captured packets with TShark, traced a control parameter across two TCP connections in Wireshark, and used <em>ping</em> to compare round-trip times on four- and five-node paths under different delay settings.</span>
                 </li>
             </ul>
         </section>
@@ -85,27 +201,26 @@
                     <a href="https://eng.auburn.edu/ece/" target="_blank" class="text-link">Department of Electrical and Computer Engineering</a>, <a href="https://www.auburn.edu/" target="_blank" class="text-link">Auburn University</a>, Auburn, AL, USA
                     <span class="date-text">(Jan. 2026 – Present)</span>
                     <span class="entry-detail"><em>Supervisor:</em> Prof. Yin Sun</span>
-                    <span class="entry-detail">Research on adaptive communication systems for resource-constrained wireless networks, semantic and goal-oriented communications, and learning-based network control (cross-layer optimization, online learning, routing, scheduling, and resource allocation in dynamic environments) within externally funded projects (see <a href="research.html#projects" class="text-link">Research Projects</a>); contributions to research proposals; mentoring of Ph.D. and undergraduate students.</span>
+                    <span class="entry-detail">I develop and test adaptive wireless systems for semantic and goal-oriented communications, including the SafeStep [<a href="research.html#C2" class="text-link">C2</a>] and MetaVIB-Air [<a href="research.html#P2" class="text-link">P2</a>] testbeds for pedestrian safety monitoring. I study online learning and cross-layer optimization for routing, scheduling, and resource allocation in dynamic networks. These activities are part of externally funded projects (see <a href="research.html#projects" class="text-link">Research Projects</a>). I contribute to grant proposals and mentor Ph.D. and undergraduate students.</span>
                 </li>
                 <li>
                     <strong>Visiting Ph.D. Student</strong><br>
                     <a href="https://eng.auburn.edu/ece/" target="_blank" class="text-link">Department of Electrical and Computer Engineering</a>, <a href="https://www.auburn.edu/" target="_blank" class="text-link">Auburn University</a>, Auburn, AL, USA
                     <span class="date-text">(Jan. 2025 – Jul. 2025)</span>
                     <span class="entry-detail"><em>Host:</em> Prof. Yin Sun</span>
-                    <span class="entry-detail">Learning-based and Age of Information (AoI)-aware communication mechanisms for underwater acoustic networks under limited feedback: adaptive modulation and power selection, feedback scheduling, and bandit-based resource allocation, aimed at lightweight online algorithms that improve reliability, energy efficiency, and adaptability (work supported in part by the U.S. National Science Foundation CAREER award CNS-2239677). Output: [<a href="research.html#C4" class="text-link">C4</a>], later extended in [<a href="research.html#J1" class="text-link">J1</a>]. Additional work on spectrum efficiency in semantic and goal-oriented communications [<a href="research.html#PA2" class="text-link">PA2</a>].</span>
+                    <span class="entry-detail">I helped develop a lightweight bandit algorithm for underwater acoustic networks with limited feedback [<a href="research.html#C4" class="text-link">C4</a>]. It schedules feedback updates and uses the Age of Information (AoI) to adapt modulation and transmit power. This work was supported in part by U.S. National Science Foundation CAREER award CNS-2239677 and later extended in [<a href="research.html#J1" class="text-link">J1</a>]. I also worked on spectrum efficiency in semantic and goal-oriented communications [<a href="research.html#PA2" class="text-link">PA2</a>].</span>
                 </li>
                 <li>
                     <strong>Research Affiliate</strong><br>
                     Catania Research Unit, <a href="https://www.cnit.it/" target="_blank" class="text-link">National Inter-University Consortium for Telecommunications (CNIT)</a>, Catania, Italy
                     <span class="date-text">(Nov. 2022 – Dec. 2025)</span>
-                    <span class="entry-detail">Affiliation held throughout the Ph.D. (see <a href="research.html#projects" class="text-link">Research Projects</a>).</span>
-                    <span class="entry-detail">During my Ph.D., I collaborated remotely with researchers at Rutgers University on adaptive and predictive methods for underwater networks [<a href="research.html#J4" class="text-link">J4</a>] and with researchers at the University of Washington and Sri Sivasubramaniya Nadar College of Engineering on routing under jamming [<a href="research.html#J6" class="text-link">J6</a>].</span>
+                    <span class="entry-detail">I was affiliated with CNIT throughout my Ph.D. at the University of Palermo. I worked remotely with researchers at Rutgers University on adaptive and predictive methods for underwater networks [<a href="research.html#J4" class="text-link">J4</a>] and at the University of Washington and Sri Sivasubramaniya Nadar College of Engineering (India) on routing under jamming [<a href="research.html#J6" class="text-link">J6</a>].</span>
                 </li>
                 <li>
                     <strong>Research Scholarship Holder and Research Intern</strong><br>
                     <a href="https://www.dieei.unict.it/en" target="_blank" class="text-link">Department of Electrical, Electronic and Computer Engineering</a>, <a href="https://www.unict.it/en" target="_blank" class="text-link">University of Catania</a>, Catania, Italy
                     <span class="date-text">(Sep. 2020 – May 2021)</span>
-                    <span class="entry-detail">Research and development on underwater communication systems and IoT-based monitoring architectures within the project “Secure and Efficient Wireless Communications” (see <a href="research.html#projects" class="text-link">Research Projects</a>). Research scholarship holder from September 2020 to February 2021 and research intern from March to May 2021, with continued participation in the project through June 2021.</span>
+                    <span class="entry-detail">I helped integrate and field-test an acoustic/LoRa system for underwater IoT monitoring [<a href="research.html#J7" class="text-link">J7</a>] as part of the project “Secure and Efficient Wireless Communications” (see <a href="research.html#projects" class="text-link">Research Projects</a>). I held a research scholarship from September 2020 to February 2021 and was a research intern from March to May 2021.</span>
                 </li>
             </ul>
         </section>
@@ -144,7 +259,7 @@
                     <strong>Contributing Author</strong><br>
                     <a href="https://eng.auburn.edu/ece/" target="_blank" class="text-link">Department of Electrical and Computer Engineering</a>, <a href="https://www.auburn.edu/" target="_blank" class="text-link">Auburn University</a>, Auburn, AL, USA
                     <span class="date-text">(Jan. 2026 – Present)</span>
-                    <span class="entry-detail">Contributing author of research proposals with the project supervisor: technical sections, problem formulation, research planning, and alignment with project and sponsor objectives.</span>
+                    <span class="entry-detail">I work with my supervisor to draft technical sections of grant proposals, define research problems, and plan activities that address project goals and sponsor priorities.</span>
                 </li>
             </ul>
             <h3 class="subsection-title">Conference Organization</h3>
@@ -191,6 +306,7 @@
                     <strong>A Multi-Armed Bandit Approach in Underwater Networks</strong><br>
                     <a href="https://desert-underwater.dei.unipd.it/index.php/2023/09/28/desert-winter-school-2024/" target="_blank" class="text-link">2nd Winter School on Underwater Network Simulations and Experimentation (UNWiS 2024)</a>, <a href="https://www.dei.unipd.it/en/" target="_blank" class="text-link">Department of Information Engineering</a>, <a href="https://www.unipd.it/en" target="_blank" class="text-link">University of Padova</a>, Padova, Italy
                     <span class="date-text">(Feb. 2024)</span>
+                    <span class="entry-detail">I showed how to run the Python agent for AMUSE [<a href="research.html#C9" class="text-link">C9</a>] with the DESERT Underwater simulator.</span>
                 </li>
                 <li>
                     <strong>Design and Experimentation of an Integrated Acoustic/LoRa System for Transmission of Multimedia Sensor Data over an Internet of Underwater Things</strong><br>
@@ -209,9 +325,8 @@
                     <strong>Teaching Assistant</strong><br>
                     <a href="https://www.dieei.unict.it/en" target="_blank" class="text-link">Department of Electrical, Electronic and Computer Engineering</a>, <a href="https://www.unict.it/en" target="_blank" class="text-link">University of Catania</a>, Catania, Italy
                     <span class="date-text">(Mar.–May 2023; Mar.–May 2024)</span>
-                    <span class="entry-detail"><em>Course:</em> “IoT and Big Data Sensing Compression and Communication”</span>
+                    <span class="entry-detail"><em>Course:</em> “IoT and Big Data Sensing Compression and Communication” (M.Sc. in Communications Engineering)</span>
                     <span class="entry-detail"><em>Teaching support:</em> 80 hours (50 in 2023 and 30 in 2024).</span>
-                    <span class="entry-detail">Support for teaching activities, laboratory sessions, and student supervision on IoT systems, sensing architectures, data compression, and communication technologies, with a focus on practical implementation and performance evaluation.</span>
                     <span class="entry-detail">I guided students through wireless sensor data acquisition exercises using Python, GNU Radio, LoRa, and MQTT. I taught them to use LoRaSim and demonstrated how to deploy machine learning models on Arduino microcontrollers. I also wrote MATLAB code to compare signal and image reconstruction methods and supervised student presentations on lab results.</span>
                 </li>
             </ul>
@@ -225,13 +340,18 @@
                     <strong>Ph.D. Research Mentor</strong><br>
                     <a href="https://eng.auburn.edu/ece/" target="_blank" class="text-link">Department of Electrical and Computer Engineering</a>, <a href="https://www.auburn.edu/" target="_blank" class="text-link">Auburn University</a>, Auburn, AL, USA
                     <span class="date-text">(Jan. 2026 – Present)</span>
-                    <span class="entry-detail"><em>Students:</em> Sirin Chakraborty (co-first author of [<a href="research.html#C1" class="text-link">C1</a>, <a href="research.html#P1" class="text-link">P1</a>]; co-author of [<a href="research.html#C2" class="text-link">C2</a>, <a href="research.html#PP1" class="text-link">PP1</a>]; co-inventor of [<a href="research.html#PA1" class="text-link">PA1</a>]), Christian McDowell (co-first author of [<a href="research.html#C2" class="text-link">C2</a>, <a href="research.html#P2" class="text-link">P2</a>, <a href="research.html#PP1" class="text-link">PP1</a>]; co-inventor of [<a href="research.html#PA1" class="text-link">PA1</a>]), Hutama Bramantyo</span>
+                    <span class="entry-detail"><em>Students:</em></span>
+                    <span class="entry-detail">Sirin Chakraborty (co-first author of [<a href="research.html#C1" class="text-link">C1</a>, <a href="research.html#P1" class="text-link">P1</a>]; co-author of [<a href="research.html#C2" class="text-link">C2</a>, <a href="research.html#PP1" class="text-link">PP1</a>]; co-inventor of [<a href="research.html#PA1" class="text-link">PA1</a>])</span>
+                    <span class="entry-detail">Christian McDowell (co-first author of [<a href="research.html#C2" class="text-link">C2</a>, <a href="research.html#P2" class="text-link">P2</a>, <a href="research.html#PP1" class="text-link">PP1</a>]; co-inventor of [<a href="research.html#PA1" class="text-link">PA1</a>])</span>
+                    <span class="entry-detail">Hutama Bramantyo</span>
                 </li>
                 <li>
                     <strong>Undergraduate Research Mentor</strong><br>
                     <a href="https://eng.auburn.edu/ece/" target="_blank" class="text-link">Department of Electrical and Computer Engineering</a>, <a href="https://www.auburn.edu/" target="_blank" class="text-link">Auburn University</a>, Auburn, AL, USA
                     <span class="date-text">(May–Aug. 2026; Oct. 2026 – Present)</span>
-                    <span class="entry-detail"><em>Students:</em> Prit Patel (Oct. 2026 – Present), Jeremiah Yang (May – Aug. 2026; co-first author of [<a href="research.html#C2" class="text-link">C2</a>])</span>
+                    <span class="entry-detail"><em>Students:</em></span>
+                    <span class="entry-detail">Prit Patel (Oct. 2026 – Present)</span>
+                    <span class="entry-detail">Jeremiah Yang (May – Aug. 2026; co-first author of [<a href="research.html#C2" class="text-link">C2</a>])</span>
                 </li>
                 <li>
                     <strong>M.Sc. Thesis Co-Supervisor</strong><br>
@@ -271,7 +391,7 @@
                     British Institutes
                     <span class="date-text">(May 2022)</span>
                 </li>
-                <li><strong>Memberships:</strong> IEEE; IEEE Communications Society; IEEE Young Professionals</li>
+                <li><strong>Memberships:</strong> IEEE (Young Professionals) and IEEE Communications Society</li>
                 <li><strong>Languages:</strong> Italian (native); English (CEFR C2)</li>
                 <li><strong>Nationality:</strong> Italian</li>
             </ul>
