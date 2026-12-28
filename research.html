@@ -15,28 +15,69 @@
     <style>
         /* Indice delle sezioni */
         .research-index {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.35rem 0.6rem;
+            display: grid;
+            grid-template-columns: repeat(7, auto 1px) auto;
+            column-gap: 1px;
             width: 100%;
-            font-size: 0.95rem;
-        }
-
-        .research-index a {
-            white-space: nowrap;
+            box-sizing: border-box;
+            padding: 5px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
         }
 
         .research-index span {
-            color: var(--text-muted);
+            height: 1.1rem;
+            align-self: center;
+            font-size: 0;
+            background: var(--border-color);
         }
 
-        @media (max-width: 940px) {
+        .research-index a.text-link {
+            display: grid;
+            place-items: center;
+            min-height: 44px;
+            padding: 0 4px;
+            border-radius: 7px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1.35;
+            text-align: center;
+            text-wrap: balance;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .research-index a:hover,
+        .research-index a:focus-visible {
+            color: var(--accent-color);
+            background-color: var(--hover-bg);
+        }
+
+        .research-index a:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: -2px;
+        }
+
+        @media (max-width: 61rem) {
             .research-index {
-                column-gap: 1rem;
+                grid-template-columns: repeat(3, minmax(0, 1fr) 1px) minmax(0, 1fr);
+                row-gap: 4px;
             }
 
-            .research-index span {
+            .research-index span:nth-of-type(4n) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 42rem) {
+            .research-index {
+                grid-template-columns: 1fr 1px 1fr;
+            }
+
+            .research-index span:nth-of-type(even) {
                 display: none;
             }
         }
